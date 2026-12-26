@@ -235,7 +235,7 @@ VIEWS.packages = function () {
     DB.packages.map(p => {
       const c = { id: p.id, title: p.title, cat: p.cat, catName: p.tag };
       return '<div style="border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);margin-bottom:16px">' +
-        coverHTML(c, { save: false, label: p.count + ' كورسات' }) +
+        coverHTML(c, { save: false }) +
         '<div style="padding:16px">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
             '<div><h2 class="display t-md" style="line-height:1.4">' + esc(p.title) + '</h2>' +

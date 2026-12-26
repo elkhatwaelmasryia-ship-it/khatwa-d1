@@ -92,7 +92,7 @@ VIEWS.home = function () {
     continueCard() +
 
     '<div class="sec">' +
-      '<div class="sec-head"><div><span class="idx">01 — ' + t('courses') + '</span><h2 class="sec-title">' + t('courses') + '</h2></div>' +
+      '<div class="sec-head"><div><span class="idx">01 — مختارات</span><h2 class="sec-title">' + t('courses') + '</h2></div>' +
         '<a class="sec-more" href="#/courses">' + t('viewAll') + IC.chevL + '</a></div>' +
       '<div class="sec-rule"></div>' +
       '<div class="hscroll">' + list.map(c =>
@@ -109,11 +109,11 @@ VIEWS.home = function () {
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="sec-head"><div><span class="idx">02 — ' + t('packages') + '</span><h2 class="sec-title">' + t('packages') + '</h2></div>' +
+      '<div class="sec-head"><div><span class="idx">02 — وفّر أكتر</span><h2 class="sec-title">' + t('packages') + '</h2></div>' +
         '<a class="sec-more" href="#/packages">' + t('viewAll') + IC.chevL + '</a></div>' +
       '<div class="sec-rule"></div>' +
       '<div class="hscroll">' + DB.packages.map(p =>
-        '<a class="pkg-card" href="#/packages">' + coverHTML({ id: p.id, title: p.title, cat: p.cat, catName: p.tag }, { save: false, label: p.count + ' كورسات' }) +
+        '<a class="pkg-card" href="#/packages">' + coverHTML({ id: p.id, title: p.title, cat: p.cat, catName: p.tag }, { save: false }) +
           '<div class="body">' +
             '<div class="ttl">' + esc(p.title) + '</div>' +
             '<div class="row">' + priceHTML(p) + '<span class="price old"><b>' + nf(p.old) + '</b></span></div>' +
@@ -123,7 +123,7 @@ VIEWS.home = function () {
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="sec-head"><div><span class="idx">03 — ' + t('teachers') + '</span><h2 class="sec-title">' + t('teachers') + '</h2></div>' +
+      '<div class="sec-head"><div><span class="idx">03 — الفريق</span><h2 class="sec-title">' + t('teachers') + '</h2></div>' +
         '<a class="sec-more" href="#/teachers">' + t('viewAll') + IC.chevL + '</a></div>' +
       '<div class="sec-rule"></div>' +
       '<div class="hscroll">' + DB.teachers.map(x =>
@@ -135,7 +135,7 @@ VIEWS.home = function () {
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="sec-head"><div><span class="idx">04 — ' + t('store') + '</span><h2 class="sec-title">' + t('store') + '</h2></div>' +
+      '<div class="sec-head"><div><span class="idx">04 — منتجات</span><h2 class="sec-title">' + t('store') + '</h2></div>' +
         '<a class="sec-more" href="#/store">' + t('viewAll') + IC.chevL + '</a></div>' +
       '<div class="sec-rule"></div>' +
       '<div class="store-grid">' + DB.store.slice(0, 2).map(s =>
@@ -213,8 +213,10 @@ VIEWS.course = function (p) {
   const prog = S_.prog[c.id];
   const priceBlock = sub
     ? '<div class="buy-box">' +
-        '<div class="top"><div><span class="badge-ok" style="font-size:12.5px;padding:5px 11px">' + IC.check + ' ' + t('subscribed') + '</span>' +
-        '<div class="tiny muted" style="margin-top:8px">' + (prog ? 'كمّلت ' + prog.pct + '% من الكورس' : 'الكورس مفتوح لك بالكامل') + '</div></div></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">' +
+          '<span class="badge-ok" style="font-size:12.5px;padding:5px 11px">' + IC.check + ' ' + t('subscribed') + '</span>' +
+          '<span class="tiny muted">' + (prog ? 'كمّلت ' + prog.pct + '% من الكورس' : 'الكورس مفتوح لك بالكامل') + '</span>' +
+        '</div>' +
         '<a class="btn block accent" href="#/lesson/' + c.id + '/' + (prog ? prog.last : allLessons(c)[0].id) + '">' + t('resume') + '</a>' +
       '</div>'
     : '<div class="buy-box">' +

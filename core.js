@@ -139,22 +139,22 @@ function coverHTML(c, opt) {
   if (opt.hero) {
     return '<div class="cover hero cat-' + c.cat + '">' +
       '<div class="motif motif-' + c.cat + '"></div>' +
-      '<span class="mark">' + firstLetter(c.title) + '</span>' +
+      '<span class="mark">' + String(DB.courses.indexOf(c) + 1).padStart(2, '0') + '</span>' +
       '<span class="ctag">' + c.catName + '</span>' +
       (opt.save === false ? '' : '<button class="save ' + (isSaved(c.id) ? 'on' : '') + '" data-act="save" data-id="' + c.id + '" aria-label="حفظ">' + IC.bookmark + '</button>') +
       '<div class="hero-in">' +
-        '<span class="k">كورس · ' + lessonCount(c) + ' درس · ' + c.hours + ' ساعة</span>' +
+        '<span class="k">' + (LAT[c.cat] || '') + ' · ' + lessonCount(c) + ' دروس</span>' +
         '<h1>' + esc(c.title) + '</h1>' +
-        '<span class="hs">' + (tc ? esc(tc.name) : '') + ' · ' + esc(c.level) + ' · آخر تحديث ' + esc(c.updated) + '</span>' +
+        '<span class="hs">' + (tc ? esc(tc.name) : '') + ' · ' + esc(c.level) + '</span>' +
       '</div>' +
     '</div>';
   }
   return '<div class="cover cat-' + c.cat + '">' +
     '<div class="motif motif-' + c.cat + '"></div>' +
-    '<span class="mark">' + firstLetter(c.title) + '</span>' +
+    '<span class="mark">' + String(DB.courses.indexOf(c) + 1).padStart(2, '0') + '</span>' +
     (opt.tag === false ? '' : '<span class="ctag">' + c.catName + '</span>') +
     (opt.save === false ? '' : '<button class="save ' + (isSaved(c.id) ? 'on' : '') + '" data-act="save" data-id="' + c.id + '" aria-label="حفظ">' + IC.bookmark + '</button>') +
-    '<span class="lbl">' + esc(opt.label || (LAT[c.cat] || '')) + '</span>' +
+    (opt.label ? '<span class="lbl">' + esc(opt.label) + '</span>' : '') +
     '</div>';
 }
 function avatarHTML(tch, cls) {

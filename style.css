@@ -247,9 +247,9 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   pointer-events:none;
 }
 .cover .mark{
-  position:absolute;inset-inline-start:8px;bottom:-30px;
-  font-family:var(--serif);font-weight:700;font-size:132px;line-height:1;
-  color:var(--ink);opacity:.13;pointer-events:none;
+  position:absolute;inset-inline-start:12px;bottom:4px;
+  font-family:var(--lat);font-weight:500;font-size:58px;line-height:1;letter-spacing:.02em;
+  color:var(--ink);opacity:.16;pointer-events:none;
 }
 .cover .motif{position:absolute;inset:0;opacity:.75;pointer-events:none}
 .cover .ctag{
@@ -289,7 +289,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 
 /* hero cover (course page) */
 .cover.hero{aspect-ratio:4/3}
-.cover.hero .mark{font-size:250px;bottom:-64px;inset-inline-start:0;opacity:.08}
+.cover.hero .mark{font-size:120px;bottom:14px;inset-inline-start:16px;opacity:.12}
 .cover.hero::after{inset:14px}
 .hero-in{position:absolute;inset-inline:20px;bottom:20px;z-index:2}
 .hero-in .k{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--ink-2);opacity:.7;margin-bottom:8px}
@@ -523,7 +523,7 @@ html[dir="ltr"] .sw.on i{transform:translateX(19px)}
 .player .play svg{width:20px;height:20px;margin-inline-start:2px}
 .player .pg{pointer-events:none;position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.2);z-index:3}
 .player .pg i{display:block;height:100%;width:0;background:#fff}
-.player .tm{pointer-events:none;position:absolute;bottom:10px;inset-inline-start:10px;z-index:3;font-family:var(--lat);font-size:11px;color:rgba(255,255,255,.85);letter-spacing:.05em}
+.player .tm{direction:ltr;pointer-events:none;position:absolute;bottom:10px;inset-inline-start:10px;z-index:3;font-family:var(--lat);font-size:11px;color:rgba(255,255,255,.85);letter-spacing:.05em}
 .player .bigplay{position:absolute;inset:0;z-index:2}
 
 .swipe{
