@@ -66,8 +66,7 @@ function startPlay(cid, lid) {
       toast('تم تسجيل الدرس كمشاهدة ✓');
     }
     bar.style.width = (p / total * 100) + '%';
-    const m = Math.floor(p / 60), s = p % 60;
-    tm.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ' / ' + String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+    tm.textContent = mmss(p) + ' / ' + mmss(total);
   }, 100);
 }
 

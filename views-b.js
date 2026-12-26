@@ -19,10 +19,10 @@ VIEWS.lesson = function (p) {
   return '' +
     '<a class="back" href="#/course/' + c.id + '">' + IC.chevR + ' ' + t('back') + ' للكورس</a>' +
     '<div class="player" id="player">' +
-      '<div class="poster">' + coverHTML(c, { tag: false, save: false }) + '</div>' +
+      '<div class="poster"><span>' + esc(l.title) + '</span></div>' +
       '<button class="bigplay" data-act="play" data-id="' + c.id + '/' + l.id + '" aria-label="تشغيل"></button>' +
       '<span class="play">' + IC.play + '</span>' +
-      '<span class="tm" id="ptime">00:00 / ' + String(Math.floor(l.min / 60)).padStart(2, '0') + ':' + String(l.min % 60).padStart(2, '0') + '</span>' +
+      '<span class="tm" id="ptime">00:00 / ' + mmss(l.min * 60) + '</span>' +
       '<div class="pg"><i id="pbar"></i></div>' +
     '</div>' +
 
@@ -183,8 +183,9 @@ VIEWS.teachers = function () {
           '<a class="c-row" href="#/teacher/' + x.id + '">' + avatarHTML(x, 'lg') +
             '<div class="info"><div class="ttl" style="display:flex;align-items:center;gap:5px">' + esc(x.name) + verifHTML(x.verified) + '</div>' +
             '<div class="sub">' + esc(x.role) + '</div>' +
-            '<div class="foot"><span class="tiny muted">' + x.years + ' سنة خبرة · ' + nf(x.students) + ' ' + t('students') + '</span>' +
-            '<span class="rate">' + IC.star + '<b>' + x.rating + '</b></span></div></div>' +
+            '<div class="tiny muted" style="margin-top:6px;display:flex;align-items:center;gap:8px">' +
+              '<span>' + x.years + ' سنة خبرة · ' + nf(x.students) + ' ' + t('students') + '</span>' +
+              '<span class="rate">' + IC.star + '<b>' + x.rating + '</b></span></div></div>' +
           '</a>').join('')) +
     '<div style="height:20px"></div>';
 };

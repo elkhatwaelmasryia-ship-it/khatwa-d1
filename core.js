@@ -128,14 +128,33 @@ function starsHTML(n) {
   for (let i = 0; i < 5; i++) o += IC.star;
   return '<span class="stars" aria-label="' + n + '">' + o + '</span>';
 }
+const LAT = { school: 'Secondary', health: 'Health', code: 'Code', biz: 'Business', lang: 'Languages' };
+function mmss(sec) {
+  sec = Math.max(0, Math.round(sec));
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+}
 function coverHTML(c, opt) {
   opt = opt || {};
+  const tc = c.teacher ? teacher(c.teacher) : null;
+  if (opt.hero) {
+    return '<div class="cover hero cat-' + c.cat + '">' +
+      '<div class="motif motif-' + c.cat + '"></div>' +
+      '<span class="mark">' + firstLetter(c.title) + '</span>' +
+      '<span class="ctag">' + c.catName + '</span>' +
+      (opt.save === false ? '' : '<button class="save ' + (isSaved(c.id) ? 'on' : '') + '" data-act="save" data-id="' + c.id + '" aria-label="حفظ">' + IC.bookmark + '</button>') +
+      '<div class="hero-in">' +
+        '<span class="k">كورس · ' + lessonCount(c) + ' درس · ' + c.hours + ' ساعة</span>' +
+        '<h1>' + esc(c.title) + '</h1>' +
+        '<span class="hs">' + (tc ? esc(tc.name) : '') + ' · ' + esc(c.level) + ' · آخر تحديث ' + esc(c.updated) + '</span>' +
+      '</div>' +
+    '</div>';
+  }
   return '<div class="cover cat-' + c.cat + '">' +
     '<div class="motif motif-' + c.cat + '"></div>' +
     '<span class="mark">' + firstLetter(c.title) + '</span>' +
     (opt.tag === false ? '' : '<span class="ctag">' + c.catName + '</span>') +
     (opt.save === false ? '' : '<button class="save ' + (isSaved(c.id) ? 'on' : '') + '" data-act="save" data-id="' + c.id + '" aria-label="حفظ">' + IC.bookmark + '</button>') +
-    (opt.label ? '<span class="lbl">' + esc(opt.label) + '</span>' : '') +
+    '<span class="lbl">' + esc(opt.label || (LAT[c.cat] || '')) + '</span>' +
     '</div>';
 }
 function avatarHTML(tch, cls) {

@@ -228,14 +228,9 @@ VIEWS.course = function (p) {
 
   return '' +
     '<a class="back" href="#/courses">' + IC.chevR + ' ' + t('back') + '</a>' +
-    '<div class="banner">' + coverHTML(c) + '</div>' +
+    '<div class="banner">' + coverHTML(c, { hero: true }) + '</div>' +
     '<div class="course-head">' +
-      '<div style="display:flex;align-items:center;gap:8px;margin-top:14px">' +
-        '<span class="tag accent">' + c.catName + '</span>' +
-        '<span class="tag">' + esc(c.level) + '</span>' +
-      '</div>' +
-      '<h1>' + esc(c.title) + '</h1>' +
-      '<div class="meta-row">' +
+      '<div class="meta-row" style="margin-top:4px">' +
         '<span class="rate">' + IC.star + '<b>' + c.rating + '</b><span class="muted">(' + nf(c.students) + ' ' + t('students') + ')</span></span>' +
         '<span class="dot"></span><span>' + c.hours + ' ' + t('hours') + '</span>' +
         '<span class="dot"></span><span>' + total + ' ' + t('lesson') + '</span>' +
