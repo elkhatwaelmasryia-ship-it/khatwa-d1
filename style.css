@@ -289,7 +289,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 
 /* hero cover (course page) */
 .cover.hero{aspect-ratio:4/3}
-.cover.hero .mark{font-size:120px;bottom:14px;inset-inline-start:16px;opacity:.12}
+.cover.hero .mark{font-size:110px;bottom:16px;inset-inline-start:18px;opacity:.07}
 .cover.hero::after{inset:14px}
 .hero-in{position:absolute;inset-inline:20px;bottom:20px;z-index:2}
 .hero-in .k{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--ink-2);opacity:.7;margin-bottom:8px}

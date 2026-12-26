@@ -143,7 +143,7 @@ function coverHTML(c, opt) {
       '<span class="ctag">' + c.catName + '</span>' +
       (opt.save === false ? '' : '<button class="save ' + (isSaved(c.id) ? 'on' : '') + '" data-act="save" data-id="' + c.id + '" aria-label="حفظ">' + IC.bookmark + '</button>') +
       '<div class="hero-in">' +
-        '<span class="k">' + (LAT[c.cat] || '') + ' · ' + lessonCount(c) + ' دروس</span>' +
+        '<span class="k">' + lessonCount(c) + ' درس · ' + c.hours + ' ساعة · ' + (LAT[c.cat] || '') + '</span>' +
         '<h1>' + esc(c.title) + '</h1>' +
         '<span class="hs">' + (tc ? esc(tc.name) : '') + ' · ' + esc(c.level) + '</span>' +
       '</div>' +
