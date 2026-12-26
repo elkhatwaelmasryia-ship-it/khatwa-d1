@@ -262,9 +262,9 @@ VIEWS.store = function () {
     '<h1 class="display t-hero" style="margin-top:10px">' + t('store') + '</h1>' +
     '<p class="tiny muted" style="margin-top:6px">كتب ومذكرات وشنط — استلام من الأكاديمية أو توصيل.</p>' +
     '<div class="sec-rule" style="margin-top:18px"></div>' +
-    '<div class="store-grid">' + DB.store.map(s =>
+    '<div class="store-grid">' + DB.store.map((s, si) =>
       '<div class="prod">' +
-        '<div class="plate cat-' + s.cat + '"><span class="mark">' + s.mark + '</span></div>' +
+        '<div class="plate cat-' + s.cat + '"><span class="mark">' + String(si + 1).padStart(2, '0') + '</span></div>' +
         '<div class="body">' +
           '<div class="nm">' + esc(s.name) + '</div>' +
           priceHTML({ price: s.price }) +

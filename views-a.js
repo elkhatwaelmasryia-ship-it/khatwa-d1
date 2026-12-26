@@ -138,9 +138,9 @@ VIEWS.home = function () {
       '<div class="sec-head"><div><span class="idx">04 — منتجات</span><h2 class="sec-title">' + t('store') + '</h2></div>' +
         '<a class="sec-more" href="#/store">' + t('viewAll') + IC.chevL + '</a></div>' +
       '<div class="sec-rule"></div>' +
-      '<div class="store-grid">' + DB.store.slice(0, 2).map(s =>
+      '<div class="store-grid">' + DB.store.slice(0, 2).map((s, si) =>
         '<div class="prod">' +
-          '<div class="plate cat-' + s.cat + '"><span class="mark">' + s.mark + '</span></div>' +
+          '<div class="plate cat-' + s.cat + '"><span class="mark">' + String(si + 1).padStart(2, '0') + '</span></div>' +
           '<div class="body"><div class="nm">' + esc(s.name) + '</div>' +
             priceHTML({ price: s.price }) +
             '<button class="btn ghost sm" data-act="store" data-id="' + s.id + '">' + (s.kind === 'buy' ? t('buy') : t('reserve')) + '</button>' +
